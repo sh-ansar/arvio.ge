@@ -1,0 +1,14 @@
+services:
+  arvio-site:
+    build: .
+    container_name: arvio_site
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      ADMIN_TOKEN: change-this-admin-token
+      SITE_ORIGIN: http://localhost:3000
+    volumes:
+      - ./data:/app/data

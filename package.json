@@ -1,0 +1,22 @@
+{
+  "name": "arvio-fullstack-landing",
+  "version": "1.0.0",
+  "description": "Responsive animated Arvio landing page with a built-in Node.js backend for contact requests.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "NODE_ENV=development node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "landing",
+    "node",
+    "arvio",
+    "contact-form",
+    "responsive"
+  ],
+  "license": "UNLICENSED"
+}
