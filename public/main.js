@@ -68,7 +68,6 @@ const translations = {
     'footer.privacy': 'Privacy Policy',
     'privacy.title': 'Privacy Policy',
     'privacy.p1': 'Contact form data is used only to process incoming requests and establish business communication.',
-    'privacy.p2': 'The backend stores submitted requests locally in JSONL and CSV format. Replace this storage with your CRM or mail gateway for production use.'
   },
   ge: {
     'nav.about': 'ჩვენ შესახებ',
@@ -139,7 +138,6 @@ const translations = {
     'footer.privacy': 'კონფიდენციალურობის პოლიტიკა',
     'privacy.title': 'კონფიდენციალურობის პოლიტიკა',
     'privacy.p1': 'საკონტაქტო ფორმის მონაცემები გამოიყენება მხოლოდ შემოსული მოთხოვნების დასამუშავებლად და საქმიანი კომუნიკაციისთვის.',
-    'privacy.p2': 'Backend ინახავს მოთხოვნებს ლოკალურად JSONL და CSV ფორმატში. პროდუქციულ გარემოში შესაძლებელია CRM ან ელფოსტის კარიბჭით ჩანაცვლება.'
   }
 };
 

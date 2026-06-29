@@ -332,7 +332,7 @@ h2,
 h1 {
   max-width: 820px;
   margin-bottom: 24px;
-  font-size: clamp(46px, 7vw, 88px);
+  font-size: clamp(46px, 7vw, 52px);
   line-height: .88;
   font-weight: 800;
 }
@@ -519,7 +519,7 @@ h1 {
 .main-card h2 {
   margin-bottom: 16px;
   max-width: 390px;
-  font-size: clamp(30px, 4vw, 50px);
+  font-size: clamp(30px, 4vw, 46px);
   line-height: .95;
 }
 
@@ -766,7 +766,6 @@ h1 {
   position: absolute;
   inset: 10px 0;
   border-radius: 28px;
-  background: linear-gradient(90deg, rgba(22, 166, 126, .06), rgba(28, 200, 238, .04));
   opacity: 0;
   transform: scale(.98);
   transition: opacity .28s ease, transform .28s ease;
@@ -1430,7 +1429,7 @@ h1 {
   }
 
   h1 {
-    font-size: clamp(44px, 13vw, 76px);
+    font-size: clamp(44px, 13vw, 52px);
   }
 
   .hero-stats {
@@ -1682,7 +1681,7 @@ h1 {
   .contact h2 {
     max-width: 420px;
     margin-bottom: 24px;
-    font-size: clamp(34px, 10vw, 48px);
+    font-size: clamp(34px, 10vw, 46px);
     line-height: 1;
     text-align: left;
     color: #fff;

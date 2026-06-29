@@ -11,6 +11,9 @@
   "engines": {
     "node": ">=18"
   },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  },
   "keywords": [
     "landing",
     "node",

@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import nodemailer from 'nodemailer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -13,6 +14,12 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '0.0.0.0';
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'change-this-admin-token';
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const SMTP_HOST = process.env.SMTP_HOST || '';
+const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+const MAIL_TO = process.env.MAIL_TO || 'info@arvio.ge';
+const MAIL_FROM = process.env.MAIL_FROM || SMTP_USER || 'info@arvio.ge';
 const DATA_DIR = path.join(__dirname, 'data');
 const LEADS_JSONL = path.join(DATA_DIR, 'leads.jsonl');
 const LEADS_CSV = path.join(DATA_DIR, 'leads.csv');
@@ -127,6 +134,12 @@ async function handleContact(req, res) {
 
   await fs.appendFile(LEADS_JSONL, `${JSON.stringify(lead)}\n`, 'utf8');
   await appendCsv(lead);
+
+  try {
+    await sendLeadEmail(lead);
+  } catch (error) {
+    console.error('Lead email was not sent:', error);
+  }
 
   sendJson(req, res, 201, {
     ok: true,
@@ -247,6 +260,65 @@ async function appendCsv(lead) {
     .map(csvCell)
     .join(',');
   await fs.appendFile(LEADS_CSV, `${row}\n`, 'utf8');
+}
+async function sendLeadEmail(lead) {
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.warn('SMTP is not configured. Lead was saved locally only.');
+    return;
+  }
+
+  const transporter = nodemailer.createTransport({
+    host: SMTP_HOST,
+    port: SMTP_PORT,
+    secure: SMTP_PORT === 465,
+    auth: {
+      user: SMTP_USER,
+      pass: SMTP_PASS
+    }
+  });
+
+  const subject = `New request from Arvio website — ${lead.name}`;
+
+  const text = [
+    'New request from Arvio website',
+    '',
+    `Name: ${lead.name}`,
+    `Email: ${lead.email}`,
+    `Message: ${lead.message}`,
+    `Page: ${lead.page}`,
+    `Created at: ${lead.createdAt}`,
+    `IP: ${lead.ip}`,
+    `User-Agent: ${lead.userAgent}`
+  ].join('\n');
+
+  const html = `
+    <h2>New request from Arvio website</h2>
+    <p><b>Name:</b> ${escapeHtml(lead.name)}</p>
+    <p><b>Email:</b> ${escapeHtml(lead.email)}</p>
+    <p><b>Message:</b><br>${escapeHtml(lead.message).replace(/\n/g, '<br>')}</p>
+    <hr>
+    <p><b>Page:</b> ${escapeHtml(lead.page)}</p>
+    <p><b>Created at:</b> ${escapeHtml(lead.createdAt)}</p>
+    <p><b>IP:</b> ${escapeHtml(lead.ip)}</p>
+  `;
+
+  await transporter.sendMail({
+    from: `"Arvio Website" <${MAIL_FROM}>`,
+    to: MAIL_TO,
+    replyTo: lead.email,
+    subject,
+    text,
+    html
+  });
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
 function csvCell(value) {
